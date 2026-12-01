@@ -1,5 +1,5 @@
 import math
-from sistema_linear import SistemaLinear
+from SistemaLinear import SistemaLinear
 
 
 class GaussSeidel(SistemaLinear):
@@ -8,7 +8,40 @@ class GaussSeidel(SistemaLinear):
         super().__init__(A, b)
         self.epsilon = epsilon
 
+    def verificar_convergencia(self):
+        n = len(self.A)
+        beta = [0.0] * n
+
+        for i in range(n):
+
+            if self.A[i][i] == 0:
+                raise ValueError("A diagonal possui zero.")
+
+            soma = 0
+
+            for j in range(n):
+                if j < i:
+                    soma += abs(self.A[i][j]) * beta[j]
+                elif j > i:
+                    soma += abs(self.A[i][j])
+
+            beta[i] = soma / abs(self.A[i][i])
+
+        maior_beta = max(beta)
+
+        return beta, maior_beta
+
     def executar(self):
+        beta, maior_beta = self.verificar_convergencia()
+
+        print("Betas de Sassenfeld:", beta)
+        print("Maior beta:", maior_beta)
+
+        if maior_beta < 1:
+            print("Convergência garantida pelo critério de Sassenfeld.")
+        else:
+            print("O critério de Sassenfeld não garante convergência.")
+
         n = len(self.A)
         x = [0.0] * n
 
