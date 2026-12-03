@@ -1,4 +1,4 @@
-from sistema_linear import SistemaLinear
+from SistemaLinear import SistemaLinear
 import numpy as np 
 
 class FatoracaoLU(SistemaLinear):
@@ -11,47 +11,48 @@ class FatoracaoLU(SistemaLinear):
         n = len(self.A)
 
         self.L = np.eye(n)
-        self.U = np.array(self.A, dtype = float)
+        self.U = np.array(self.A, dtype=float)
 
-        for k in range(n): 
-            if abs(self.U[k][k]) < 1e-12: 
+        for k in range(n):
+
+            if abs(self.U[k][k]) < 1e-12:
                 raise ValueError("Pivô nulo. Necessário pivotamento.")
 
-                for i in range (k + 1, n): 
-                    fator = self.U[i][k] / self.U[k][k]
-                    self.L[i][k] = fator 
+            for i in range(k + 1, n):
+                fator = self.U[i][k] / self.U[k][k]
+                self.L[i][k] = fator
 
-                    for j in range(k, n):
-                        self.U[i][j] -= fator * self.U[k][j]
-                        self.U[i][j] -= fator * self.U[k][j]
+                for j in range(k, n):
+                    self.U[i][j] -= fator * self.U[k][j]
+
         return self.L, self.U
 
     def resolver(self):
         if self.L is None or self.U is None:
             self.fatorar()
 
-            n = len(self.b)
+        n = len(self.b)
 
-            # Resolução do sistema Ly = b
-            y = np.zeros(n)
+        # Resolução do sistema Ly = b
+        y = np.zeros(n)
 
-            for i in range(n):
-                soma = 0
+        for i in range(n):
+            soma = 0
 
-                for j in range(i):
-                    soma += self.L[i][j] * y[j]
+            for j in range(i):
+                soma += self.L[i][j] * y[j]
                     
-                y[i] = (self.b[i] - soma) / self.L[i][i]
+            y[i] = (self.b[i] - soma) / self.L[i][i]
 
-            # Resolução do sistema Ux = y
-            x = np.zeros(n)
+        # Resolução do sistema Ux = y
+        x = np.zeros(n)
 
-            for i in range(n - 1, -1, -1):
-                soma = 0
+        for i in range(n - 1, -1, -1):
+            soma = 0
 
-                for j in range(i + 1, n):
-                    soma += self.U[i][j] * x[j]
+            for j in range(i + 1, n):
+                soma += self.U[i][j] * x[j]
 
-                x[i] = (y[i] - soma) / self.U[i][i]
+            x[i] = (y[i] - soma) / self.U[i][i]
 
-            return x
+        return x
