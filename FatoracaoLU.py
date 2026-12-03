@@ -23,6 +23,7 @@ class FatoracaoLU(SistemaLinear):
 
                     for j in range(k, n):
                         self.U[i][j] -= fator * self.U[k][j]
+                        self.U[i][j] -= fator * self.U[k][j]
         return self.L, self.U
 
     def resolver(self):
