@@ -22,7 +22,13 @@ Uma secretaria de meio ambiente realiza a coleta de amostras de poluição ao lo
 
 3. **Ordenação e Interpolação de Lagrange:** os pontos amostrais são ordenados, os valores de poluição são associados a cada ponto e a interpolação linear é aplicada para estimar a poluição na região central.
 
-## 4. Dados de Entrada
+## 4. Diagrama de Classes
+
+O diagrama de classes apresenta a estrutura do projeto, destacando as classes implementadas, seus relacionamentos e a herança utilizada entre os métodos numéricos.
+
+![Diagrama de Classes](diagrama.png)
+
+## 5. Dados de Entrada
 
 ### Sistema Linear S1 - Pontos Amostrais
 
@@ -70,9 +76,9 @@ Vetor b2:
 
 **Precisão utilizada:** 0.0001 (10^-4).
 
-## 5. Resultados Obtidos
+## 6. Resultados Obtidos
 
-### 5.1. Fatoração LU (S1)
+### 6.1. Fatoração LU (S1)
 
 Solução encontrada:
 
@@ -80,7 +86,7 @@ Solução encontrada:
 [23.0, 7.0, 30.0, -50.0, -12.0]
 ```
 
-### 5.2. Método de Gauss-Seidel (S2)
+### 6.2. Método de Gauss-Seidel (S2)
 
 **Betas de Sassenfeld:**
 
@@ -100,7 +106,7 @@ Como o maior beta é menor que 1, a convergência é garantida pelo critério de
 
 **Quantidade de iterações:** 9.
 
-### 5.3. Amostras Ordenadas e Interpolação de Lagrange
+### 6.3. Amostras Ordenadas e Interpolação de Lagrange
 
 Após ordenar os pontos amostrais e associar seus respectivos níveis de poluição, foram obtidos os seguintes resultados:
 
@@ -124,7 +130,7 @@ Após ordenar os pontos amostrais e associar seus respectivos níveis de poluiç
 Grau de poluição estimado:53,5263157894
 ```
 
-## 6. Conclusão
+## 7. Conclusão
 
 A aplicação dos métodos numéricos permitiu determinar os pontos amostrais, calcular os respectivos níveis de poluição e estimar o grau de poluição na região central do trecho analisado.
 
